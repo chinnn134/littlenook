@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Nook Hội An — Brunch & Coffee</title>
+  <meta
+    name="description"
+    content="Little Nook Hội An — Quán brunch & cà phê ấm cúng trong con hẻm yên tĩnh tại Cửa Đại, Hội An. Đặt món nhanh qua WhatsApp."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">LN</div>
+        <div class="brand-text">
+          <h1>Little Nook</h1>
+          <span data-i18n="tagline">Hội An · Brunch & Coffee</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menu" data-i18n="navMenu">Thực đơn</a>
+        <a href="#story" data-i18n="navStory">Không gian</a>
+        <a href="#visit" data-i18n="navVisit">Địa chỉ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="cart-trigger" id="openCartBtn">
+          <span data-i18n="cartBtn">Giỏ hàng</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span>🌿</span>
+            <span data-i18n="heroPill">Góc nhỏ bình yên giữa lòng Hội An</span>
+          </div>
+          <h2 class="hero-title" data-i18n="heroTitle">
+            Brunch ấm áp & cà phê thủ công mỗi sáng
+          </h2>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Ẩn mình trong con hẻm nhỏ yên tĩnh đường Cửa Đại, Little Nook phục vụ bánh mì sourdough nhà làm, bagel, granola bowl và cà phê kem muối đậm đà.
+          </p>
+
+          <div class="hero-meta">
+            <div class="hero-meta-row">
+              <span>📍</span>
+              <span id="heroAddress">362/7/3 Cửa Đại, Cẩm Châu, Hội An, Quảng Nam</span>
+            </div>
+            <div class="hero-meta-row">
+              <span>🕒</span>
+              <span id="heroHours">Thứ 2 – Thứ 6: 07:30 – 16:00 | Thứ 7 – CN: 07:30 – 16:30</span>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn-primary" data-i18n="ctaOrder">
+              Đặt món qua WhatsApp →
+            </a>
+            <a
+              href="#"
+              id="heroMapsLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+              data-i18n="ctaMap"
+            >
+              Xem chỉ đường Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="images/hero-courtyard.jpg"
+              alt="Không gian sân vườn Little Nook Hội An"
+              loading="eager"
+            />
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-dot"></div>
+            <div>
+              <strong data-i18n="floatTitle">Nhận đơn trực tiếp qua WhatsApp</strong>
+              <span data-i18n="floatSub">Chọn món → Gửi đơn → Quán xác nhận ngay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice Banner -->
+    <div class="notice-banner">
+      <div class="container" data-i18n="noticeText">
+        ✨ Thực đơn & giá hiện tại là bản mẫu — bạn có thể chọn món và thử tính năng gửi đơn về WhatsApp ngay bên dưới.
+      </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="menuTitle">Thực đơn hôm nay</h2>
+            <p data-i18n="menuSub">Chọn món bạn thích, sau đó nhấn giỏ hàng để gửi đơn về WhatsApp của quán.</p>
+          </div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="category-pills" id="categoryPills"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="menuSearch"
+              placeholder="Tìm món ăn, đồ uống..."
+              data-i18n-placeholder="searchPlaceholder"
+            />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Story & Visit -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-card">
+          <h3 data-i18n="storyTitle">Một góc nhỏ chậm rãi</h3>
+          <p data-i18n="storyP1">
+            Little Nook ra đời với mong muốn giữ lại một khoảng sân nhỏ rợp bóng cây xanh, nơi bạn có thể thưởng thức bữa brunch tươi mới và ly cà phê sáng trong sự yên bình của Hội An.
+          </p>
+          <p data-i18n="storyP2">
+            Tất cả bánh mì sourdough, sốt pesto và granola đều được chuẩn bị thủ công mỗi ngày tại bếp của quán.
+          </p>
+        </div>
+
+        <div class="story-card" id="visit">
+          <h3 data-i18n="visitTitle">Ghé thăm Little Nook</h3>
+          <div class="info-list">
+            <div class="info-item">
+              <span>📍</span>
+              <div>
+                <strong data-i18n="labelAddress">Địa chỉ</strong>
+                <span id="visitAddress">362/7/3 Cửa Đại, Cẩm Châu, Hội An, Quảng Nam</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>🕒</span>
+              <div>
+                <strong data-i18n="labelHours">Giờ mở cửa</strong>
+                <span id="visitHours">Thứ 2 – Thứ 6: 07:30 – 16:00 | Thứ 7 – CN: 07:30 – 16:30</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>💬</span>
+              <div>
+                <strong data-i18n="labelPhone">WhatsApp / Điện thoại</strong>
+                <a href="tel:+84789823801" id="visitPhone">+84 789 823 801</a>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 20px;">
+            <a
+              href="#"
+              id="visitMapsLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              data-i18n="openMaps"
+            >
+              Mở Google Maps →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © <span id="year"></span> Little Nook Hội An · Brunch & Coffee.
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div class="floating-cart-bar hidden" id="floatingCartBar">
+    <div class="floating-cart-info">
+      <strong id="floatingCartSummary">0 món · 0₫</strong>
+      <span data-i18n="floatingTap">Nhấn để kiểm tra & gửi WhatsApp</span>
+    </div>
+    <button type="button" class="floating-cart-cta" id="floatingCartBtn" data-i18n="floatingCta">
+      Đặt đơn →
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 data-i18n="drawerTitle">Đơn hàng của bạn</h3>
+      <button type="button" class="close-drawer" id="closeDrawerBtn" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="empty-cart" id="emptyCartState">
+        <p data-i18n="emptyCart">Chưa có món nào trong giỏ hàng.<br />Hãy chọn món từ thực đơn nhé!</p>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <form class="order-form" id="orderForm">
+        <div class="form-group">
+          <label data-i18n="modeLabel">Hình thức</label>
+          <div class="mode-pills" id="modePills">
+            <button type="button" class="mode-pill active" data-mode="dinein" data-i18n="modeDinein">Tại quán</button>
+            <button type="button" class="mode-pill" data-mode="takeaway" data-i18n="modeTakeaway">Mang đi</button>
+            <button type="button" class="mode-pill" data-mode="delivery" data-i18n="modeDelivery">Giao hàng</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerName" data-i18n="nameLabel">Tên của bạn *</label>
+          <input type="text" id="customerName" required placeholder="VD: Minh Anh" data-i18n-placeholder="namePlaceholder" />
+        </div>
+
+        <div class="form-group" id="locationGroup">
+          <label for="customerLocation" id="locationLabel" data-i18n="tableLabel">Số bàn / Vị trí ngồi</label>
+          <input type="text" id="customerLocation" placeholder="VD: Bàn số 3 (sân vườn)" data-i18n-placeholder="tablePlaceholder" />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone" data-i18n="phoneLabel">Số điện thoại / WhatsApp</label>
+          <input type="tel" id="customerPhone" placeholder="VD: 0905 xxx xxx" />
+        </div>
+
+        <div class="form-group">
+          <label for="orderNotes" data-i18n="notesLabel">Ghi chú món ăn</label>
+          <textarea id="orderNotes" rows="2" placeholder="VD: Ít đá, không hành, mang ra cùng lúc..." data-i18n-placeholder="notesPlaceholder"></textarea>
+        </div>
+
+        <p class="form-error" id="formError" data-i18n="formError">Vui lòng nhập tên của bạn trước khi gửi đơn.</p>
+      </form>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="total-row">
+        <span data-i18n="totalLabel">Tổng cộng</span>
+        <span id="cartTotal">0₫</span>
+      </div>
+      <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">
+        <span data-i18n="sendWhatsapp">Gửi đơn qua WhatsApp</span>
+      </button>
+      <button type="button" class="btn-copy-order" id="copyOrderBtn" data-i18n="copyOrder">
+        Sao chép nội dung đơn hàng
+      </button>
+    </div>
+  </aside>
+
+  <script src="data/menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
