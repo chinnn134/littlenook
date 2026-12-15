@@ -12,9 +12,9 @@ window.LITTLENOOK_CONFIG = {
   taglineEn: "Hội An · Brunch & Coffee",
 
   // Số WhatsApp nhận đơn (định dạng quốc tế, bỏ dấu + và số 0 đầu)
-  // Ví dụ: +84 789 823 801 -> "84789823801"
-  whatsappNumber: "84789823801",
-  displayPhone: "+84 789 823 801",
+  // Ví dụ: 0708 112 044 -> "84708112044"
+  whatsappNumber: "84708112044",
+  displayPhone: "0708 112 044",
 
   address: "362/7/3 Cửa Đại, Cẩm Châu, Hội An, Quảng Nam",
   googleMapsUrl:
