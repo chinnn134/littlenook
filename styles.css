@@ -3,20 +3,20 @@
    ============================================================ */
 
 :root {
-  --bg: #faf7f2;
-  --bg-soft: #f2ebe0;
+  --bg: #f4f3ef;           /* Xám nhạt / Be nhẹ */
+  --bg-soft: #e8e5dd;      /* Be xám ấm */
   --surface: #ffffff;
-  --border: #e7ddd0;
-  --text: #2a201b;
-  --text-muted: #6e5f56;
-  --accent: #b5653b;       /* Terracotta / Roasted Caramel */
-  --accent-hover: #994f29;
-  --sage: #4e6347;         /* Hoi An Courtyard Greenery */
-  --sage-soft: #eef3ec;
+  --border: #d9d5cc;
+  --text: #152b47;         /* Xanh dương đậm chủ đạo */
+  --text-muted: #526277;
+  --accent: #19385c;       /* Navy Blue Little Nook */
+  --accent-hover: #0f2540;
+  --sage: #19385c;         /* Đồng bộ xanh dương chủ đạo */
+  --sage-soft: #e6ecf3;    /* Nền xanh dương rất nhạt */
   --whatsapp: #1b8a4b;
   --whatsapp-hover: #146e3b;
-  --shadow-sm: 0 2px 10px rgba(42, 32, 27, 0.05);
-  --shadow-md: 0 10px 30px rgba(42, 32, 27, 0.08);
+  --shadow-sm: 0 2px 10px rgba(21, 43, 71, 0.06);
+  --shadow-md: 0 10px 30px rgba(21, 43, 71, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
   --font-serif: "Fraunces", Georgia, serif;
@@ -70,7 +70,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 247, 242, 0.9);
+  background: rgba(244, 243, 239, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -941,6 +941,21 @@ button {
 }
 
 .form-error.visible {
+  display: block;
+}
+
+.delivery-notice {
+  background: var(--sage-soft);
+  border: 1px solid #c9d6e6;
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  display: none;
+}
+
+.delivery-notice.visible {
   display: block;
 }
 

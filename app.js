@@ -23,6 +23,7 @@
         "Ẩn mình trong con hẻm nhỏ yên tĩnh đường Cửa Đại, Little Nook phục vụ bánh mì sourdough nhà làm, bagel, granola bowl và cà phê kem muối đậm đà.",
       ctaOrder: "Đặt món qua WhatsApp →",
       ctaMap: "Xem chỉ đường Google Maps",
+      heroDelivery: "Ship trong khu vực Hội An · Free ship bán kính 1km",
       floatTitle: "Nhận đơn trực tiếp qua WhatsApp",
       floatSub: "Chọn món → Gửi đơn → Quán xác nhận ngay",
       noticeText:
@@ -48,6 +49,8 @@
       modeDinein: "Tại quán",
       modeTakeaway: "Mang đi",
       modeDelivery: "Giao hàng",
+      deliveryNotice:
+        "🛵 <strong>Chính sách giao hàng:</strong> Ship trong khu vực Hội An · <strong>Free ship</strong> trong bán kính 1km.",
       nameLabel: "Tên của bạn *",
       namePlaceholder: "VD: Minh Anh",
       tableLabel: "Số bàn / Vị trí ngồi",
@@ -79,6 +82,7 @@
         "Tucked down a peaceful alley off Cửa Đại Street, Little Nook serves homemade sourdough toasts, fresh bagels, granola bowls, and signature salted cream coffee.",
       ctaOrder: "Order via WhatsApp →",
       ctaMap: "Open Google Maps",
+      heroDelivery: "Delivery in Hội An area · Free shipping within 1km",
       floatTitle: "Direct WhatsApp Ordering",
       floatSub: "Pick dishes → Send order → Instant confirmation",
       noticeText:
@@ -104,6 +108,8 @@
       modeDinein: "Dine-in",
       modeTakeaway: "Takeaway",
       modeDelivery: "Delivery",
+      deliveryNotice:
+        "🛵 <strong>Delivery info:</strong> Delivery within Hội An area · <strong>Free shipping</strong> within 1km radius.",
       nameLabel: "Your Name *",
       namePlaceholder: "e.g. Alex",
       tableLabel: "Table Number / Seating",
@@ -182,15 +188,19 @@
     const dict = I18N[currentLang];
     const labelEl = document.getElementById("locationLabel");
     const inputEl = document.getElementById("customerLocation");
+    const deliveryNoticeEl = document.getElementById("deliveryNotice");
     if (orderMode === "dinein") {
       labelEl.textContent = dict.tableLabel;
       inputEl.placeholder = dict.tablePlaceholder;
+      deliveryNoticeEl.classList.remove("visible");
     } else if (orderMode === "delivery") {
       labelEl.textContent = dict.addressLabel;
       inputEl.placeholder = dict.addressPlaceholder;
+      deliveryNoticeEl.classList.add("visible");
     } else {
       labelEl.textContent = dict.pickupLabel;
       inputEl.placeholder = dict.pickupPlaceholder;
+      deliveryNoticeEl.classList.remove("visible");
     }
   }
 
@@ -371,6 +381,9 @@
           ? "Địa chỉ"
           : "Giờ lấy";
       lines.push(`📍 *${locTag}:* ${location}`);
+    }
+    if (orderMode === "delivery") {
+      lines.push(`🛵 *Khu vực ship:* Trong Hội An (Free ship bán kính 1km)`);
     }
     if (phone) lines.push(`📞 *SĐT:* ${phone}`);
     lines.push(`────────────────────`);
