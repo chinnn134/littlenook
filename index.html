@@ -30,6 +30,7 @@
 
       <nav class="nav-links">
         <a href="#menu" data-i18n="navMenu">Thực đơn</a>
+        <a href="#reserve" data-i18n="navReserve">Đặt bàn</a>
         <a href="#story" data-i18n="navStory">Không gian</a>
         <a href="#visit" data-i18n="navVisit">Địa chỉ</a>
       </nav>
@@ -81,6 +82,9 @@
           <div class="hero-ctas">
             <a href="#menu" class="btn-primary" data-i18n="ctaOrder">
               Đặt món qua WhatsApp →
+            </a>
+            <a href="#reserve" class="btn-secondary" data-i18n="ctaReserve">
+              Đặt bàn trước
             </a>
             <a
               href="#"
@@ -148,6 +152,103 @@
         </div>
 
         <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="reserve-section" id="reserve">
+      <div class="container">
+        <div class="reserve-wrapper">
+          <div class="reserve-intro">
+            <div class="hero-pill">
+              <span>🪑</span>
+              <span data-i18n="reservePill">Giữ chỗ trước · Không cần chờ</span>
+            </div>
+            <h2 data-i18n="reserveTitle">Đặt bàn qua WhatsApp</h2>
+            <p data-i18n="reserveSub">
+              Bạn có thể chỉ đặt bàn trước hoặc chọn thêm món trong thực đơn để quán chuẩn bị sẵn khi bạn đến.
+            </p>
+            <ul class="reserve-highlights">
+              <li data-i18n="reserveH1">✓ Giữ bàn sân vườn hoặc trong nhà theo yêu cầu</li>
+              <li data-i18n="reserveH2">✓ Tùy chọn kèm món ăn từ giỏ hàng hoặc chỉ đặt bàn</li>
+              <li data-i18n="reserveH3">✓ Xác nhận trực tiếp qua WhatsApp của quán</li>
+            </ul>
+          </div>
+
+          <form class="reserve-card" id="reserveForm">
+            <div class="reserve-form-grid">
+              <div class="form-group">
+                <label for="reserveName" data-i18n="reserveNameLabel">Tên người đặt *</label>
+                <input
+                  type="text"
+                  id="reserveName"
+                  required
+                  placeholder="VD: Minh Anh"
+                  data-i18n-placeholder="namePlaceholder"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reserveTables" data-i18n="reserveTablesLabel">Số lượng bàn *</label>
+                <input
+                  type="number"
+                  id="reserveTables"
+                  min="1"
+                  max="20"
+                  value="1"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reserveDate" data-i18n="reserveDateLabel">Ngày đến</label>
+                <input type="date" id="reserveDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="reserveTime" data-i18n="reserveTimeLabel">Lúc mấy giờ *</label>
+                <input type="time" id="reserveTime" value="09:00" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reservePhone" data-i18n="phoneLabel">Số điện thoại / WhatsApp</label>
+              <input type="tel" id="reservePhone" placeholder="VD: 0905 xxx xxx" />
+            </div>
+
+            <div class="reserve-cart-box" id="reserveCartBox">
+              <label class="reserve-checkbox">
+                <input type="checkbox" id="reserveIncludeCart" />
+                <span id="reserveCartLabel" data-i18n="reserveCartEmpty">
+                  Đặt kèm món ăn từ giỏ hàng (hiện chưa có món — <a href="#menu">chọn món tại đây</a>)
+                </span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="reserveNotes" data-i18n="reserveNotesLabel">Ghi chú (khu vực ngồi, số người...)</label>
+              <textarea
+                id="reserveNotes"
+                rows="2"
+                placeholder="VD: 4 người, ngồi khu sân vườn..."
+                data-i18n-placeholder="reserveNotesPlaceholder"
+              ></textarea>
+            </div>
+
+            <p class="form-error" id="reserveError" data-i18n="reserveError">
+              Vui lòng nhập tên người đặt, số bàn và giờ đến.
+            </p>
+
+            <div class="reserve-actions">
+              <button type="button" class="btn-whatsapp" id="sendReserveWhatsappBtn">
+                <span data-i18n="reserveSubmit">Chốt đặt bàn qua WhatsApp</span>
+              </button>
+              <button type="button" class="btn-copy-order" id="copyReserveBtn" data-i18n="copyReserve">
+                Sao chép thông tin đặt bàn
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 

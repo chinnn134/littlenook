@@ -14,6 +14,7 @@
     vi: {
       tagline: cfg.taglineVi,
       navMenu: "Thực đơn",
+      navReserve: "Đặt bàn",
       navStory: "Không gian",
       navVisit: "Địa chỉ",
       cartBtn: "Giỏ hàng",
@@ -22,6 +23,7 @@
       heroSubtitle:
         "Ẩn mình trong con hẻm nhỏ yên tĩnh đường Cửa Đại, Little Nook phục vụ bánh mì sourdough nhà làm, bagel, granola bowl và cà phê kem muối đậm đà.",
       ctaOrder: "Đặt món qua WhatsApp →",
+      ctaReserve: "Đặt bàn trước",
       ctaMap: "Xem chỉ đường Google Maps",
       heroDelivery: "Ship trong khu vực Hội An · Free ship bán kính 1km",
       floatTitle: "Nhận đơn trực tiếp qua WhatsApp",
@@ -69,10 +71,28 @@
       copied: "Đã sao chép nội dung đơn!",
       addBtn: "+ Thêm",
       noResults: "Không tìm thấy món phù hợp.",
+      reservePill: "Giữ chỗ trước · Không cần chờ",
+      reserveTitle: "Đặt bàn qua WhatsApp",
+      reserveSub:
+        "Bạn có thể chỉ đặt bàn trước hoặc chọn thêm món trong thực đơn để quán chuẩn bị sẵn khi bạn đến.",
+      reserveH1: "✓ Giữ bàn sân vườn hoặc trong nhà theo yêu cầu",
+      reserveH2: "✓ Tùy chọn kèm món ăn từ giỏ hàng hoặc chỉ đặt bàn",
+      reserveH3: "✓ Xác nhận trực tiếp qua WhatsApp của quán",
+      reserveNameLabel: "Tên người đặt *",
+      reserveTablesLabel: "Số lượng bàn *",
+      reserveDateLabel: "Ngày đến",
+      reserveTimeLabel: "Lúc mấy giờ *",
+      reserveNotesLabel: "Ghi chú (khu vực ngồi, số người...)",
+      reserveNotesPlaceholder: "VD: 4 người, ngồi khu sân vườn...",
+      reserveError: "Vui lòng nhập tên người đặt, số bàn và giờ đến.",
+      reserveSubmit: "Chốt đặt bàn qua WhatsApp",
+      copyReserve: "Sao chép thông tin đặt bàn",
+      copiedReserve: "Đã sao chép thông tin đặt bàn!",
     },
     en: {
       tagline: cfg.taglineEn,
       navMenu: "Menu",
+      navReserve: "Book Table",
       navStory: "Our Nook",
       navVisit: "Visit",
       cartBtn: "Cart",
@@ -81,6 +101,7 @@
       heroSubtitle:
         "Tucked down a peaceful alley off Cửa Đại Street, Little Nook serves homemade sourdough toasts, fresh bagels, granola bowls, and signature salted cream coffee.",
       ctaOrder: "Order via WhatsApp →",
+      ctaReserve: "Book a Table",
       ctaMap: "Open Google Maps",
       heroDelivery: "Delivery in Hội An area · Free shipping within 1km",
       floatTitle: "Direct WhatsApp Ordering",
@@ -128,6 +149,23 @@
       copied: "Order summary copied!",
       addBtn: "+ Add",
       noResults: "No matching items found.",
+      reservePill: "Reserve ahead · Skip the wait",
+      reserveTitle: "Book a Table via WhatsApp",
+      reserveSub:
+        "Book just a table, or optionally include dishes from your cart so we can have them ready when you arrive.",
+      reserveH1: "✓ Garden courtyard or indoor seating on request",
+      reserveH2: "✓ Optional pre-order from your menu cart",
+      reserveH3: "✓ Instant confirmation via our WhatsApp",
+      reserveNameLabel: "Your Name *",
+      reserveTablesLabel: "Number of Tables *",
+      reserveDateLabel: "Date",
+      reserveTimeLabel: "Arrival Time *",
+      reserveNotesLabel: "Notes (seating area, party size...)",
+      reserveNotesPlaceholder: "e.g. 4 guests, garden courtyard...",
+      reserveError: "Please enter your name, number of tables, and arrival time.",
+      reserveSubmit: "Confirm Table via WhatsApp",
+      copyReserve: "Copy Reservation Details",
+      copiedReserve: "Reservation details copied!",
     },
   };
 
@@ -182,6 +220,30 @@
     renderCategories();
     renderMenu();
     renderCart();
+    updateReserveCartUI();
+  }
+
+  function updateReserveCartUI() {
+    const { totalQty, totalPrice } = getCartTotals();
+    const checkbox = document.getElementById("reserveIncludeCart");
+    const label = document.getElementById("reserveCartLabel");
+    if (!checkbox || !label) return;
+
+    if (totalQty > 0) {
+      checkbox.disabled = false;
+      checkbox.checked = true;
+      label.innerHTML =
+        currentLang === "vi"
+          ? `Đặt kèm <strong>${totalQty} món</strong> đang có trong giỏ hàng (<strong>${formatPrice(totalPrice)}</strong>)`
+          : `Include <strong>${totalQty} item(s)</strong> from your cart (<strong>${formatPrice(totalPrice)}</strong>)`;
+    } else {
+      checkbox.checked = false;
+      checkbox.disabled = true;
+      label.innerHTML =
+        currentLang === "vi"
+          ? `Chỉ đặt bàn (chưa có món trong giỏ — <a href="#menu">chọn thêm món nếu muốn</a>)`
+          : `Table only (cart is empty — <a href="#menu">browse menu to pre-order</a>)`;
+    }
   }
 
   function updateLocationFieldLabels() {
@@ -341,6 +403,7 @@
     }
     renderMenu();
     renderCart();
+    updateReserveCartUI();
   }
 
   function openDrawer() {
@@ -400,6 +463,44 @@
     if (notes) lines.push(`📝 *Ghi chú:* ${notes}`);
     lines.push(``);
     lines.push(`Cảm ơn Little Nook! 🙏`);
+
+    return lines.join("\n");
+  }
+
+  function buildReservationMessage() {
+    const name = document.getElementById("reserveName").value.trim();
+    const tables = document.getElementById("reserveTables").value.trim();
+    const date = document.getElementById("reserveDate").value;
+    const time = document.getElementById("reserveTime").value;
+    const phone = document.getElementById("reservePhone").value.trim();
+    const notes = document.getElementById("reserveNotes").value.trim();
+    const includeCart = document.getElementById("reserveIncludeCart").checked;
+    const { totalQty, totalPrice, items } = getCartTotals();
+
+    const lines = [];
+    lines.push(`🪑 *ĐẶT BÀN — LITTLE NOOK HỘI AN*`);
+    lines.push(`────────────────────`);
+    lines.push(`👤 *Người đặt:* ${name}`);
+    lines.push(`🪑 *Số lượng:* ${tables} bàn`);
+    lines.push(`🕒 *Thời gian:* ${time}${date ? ` (ngày ${date})` : ""}`);
+    if (phone) lines.push(`📞 *SĐT:* ${phone}`);
+    lines.push(`────────────────────`);
+
+    if (includeCart && totalQty > 0) {
+      lines.push(`🍽️ *ĐẶT MÓN KÈM THEO:*`);
+      items.forEach(({ item, qty }, index) => {
+        lines.push(
+          `${index + 1}. ${item.name[currentLang]} x${qty} — ${formatPrice(item.price * qty)}`
+        );
+      });
+      lines.push(`💰 *TỔNG MÓN: ${formatPrice(totalPrice)}*`);
+    } else {
+      lines.push(`🍽️ *Đặt món trước:* Không (Chỉ đặt bàn)`);
+    }
+
+    if (notes) lines.push(`📝 *Ghi chú:* ${notes}`);
+    lines.push(``);
+    lines.push(`Nhờ Little Nook xác nhận giúp mình nhé! 🙏`);
 
     return lines.join("\n");
   }
@@ -488,6 +589,49 @@
       const btn = document.getElementById("copyOrderBtn");
       const oldText = btn.textContent;
       btn.textContent = I18N[currentLang].copied;
+      setTimeout(() => {
+        btn.textContent = oldText;
+      }, 2000);
+    } catch {
+      alert(message);
+    }
+  });
+
+  // Reservation listeners
+  const reserveDateEl = document.getElementById("reserveDate");
+  if (reserveDateEl && !reserveDateEl.value) {
+    reserveDateEl.value = new Date().toISOString().split("T")[0];
+  }
+
+  function validateReserveForm() {
+    const nameEl = document.getElementById("reserveName");
+    const tablesEl = document.getElementById("reserveTables");
+    const timeEl = document.getElementById("reserveTime");
+    const errEl = document.getElementById("reserveError");
+    if (!nameEl.value.trim() || !tablesEl.value || Number(tablesEl.value) < 1 || !timeEl.value) {
+      errEl.classList.add("visible");
+      if (!nameEl.value.trim()) nameEl.focus();
+      return false;
+    }
+    errEl.classList.remove("visible");
+    return true;
+  }
+
+  document.getElementById("sendReserveWhatsappBtn").addEventListener("click", () => {
+    if (!validateReserveForm()) return;
+    const message = buildReservationMessage();
+    const waUrl = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  });
+
+  document.getElementById("copyReserveBtn").addEventListener("click", async () => {
+    if (!validateReserveForm()) return;
+    const message = buildReservationMessage();
+    try {
+      await navigator.clipboard.writeText(message);
+      const btn = document.getElementById("copyReserveBtn");
+      const oldText = btn.textContent;
+      btn.textContent = I18N[currentLang].copiedReserve;
       setTimeout(() => {
         btn.textContent = oldText;
       }, 2000);
